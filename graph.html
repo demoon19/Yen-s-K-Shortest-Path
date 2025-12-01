@@ -1,0 +1,41 @@
+
+<!doctype html>
+<html>
+<head>
+    <meta charset='utf-8'>
+    <script src='https://unpkg.com/vis-network@9.1.2/dist/vis-network.min.js'></script>
+    <style>
+        body { background:#1f2d3a; color:white; font-family:Arial; }
+        #net { width:100%; height:90vh; }
+    </style>
+</head>
+<body>
+    <h2 style='text-align:center;'>Visualisasi Kampus (Koordinat Google Maps)</h2>
+    <h4 style='text-align:center;'>UPN -> UGM (3.655 km)</h4>
+    <div id='net'></div>
+
+<script>
+const nodes = new vis.DataSet([{"id":0,"label":"UGM","shape":"circle","size":28,"x":1257.7359698721627,"y":1064.2571911806936,"fixedPosition":true,"color":{"background":"#c0392b","border":"#1f2a44"}},{"id":1,"label":"UNY","shape":"circle","size":28,"x":1443.017223603004,"y":1101.2220885716513,"fixedPosition":true,"color":{"background":"#2f86d6","border":"#1f2a44"}},{"id":2,"label":"UPN","shape":"circle","size":28,"x":1948.5033806882159,"y":950.7858246273884,"fixedPosition":true,"color":{"background":"#27ae60","border":"#1f2a44"}},{"id":3,"label":"UII","shape":"circle","size":28,"x":2050,"y":50,"fixedPosition":true,"color":{"background":"#2f86d6","border":"#1f2a44"}},{"id":4,"label":"UAD","shape":"circle","size":28,"x":1374.8825170119205,"y":1406.6740140556992,"fixedPosition":true,"color":{"background":"#2f86d6","border":"#1f2a44"}},{"id":5,"label":"USD","shape":"circle","size":28,"x":1507.5053450690689,"y":1119.6007375883112,"fixedPosition":true,"color":{"background":"#2f86d6","border":"#1f2a44"}},{"id":6,"label":"UMY","shape":"circle","size":28,"x":50,"y":1552.8605970313304,"fixedPosition":true,"color":{"background":"#2f86d6","border":"#1f2a44"}},{"id":7,"label":"UAJY","shape":"circle","size":28,"x":2036.3470116451188,"y":1185.873779590547,"fixedPosition":true,"color":{"background":"#2f86d6","border":"#1f2a44"}},{"id":8,"label":"ISI","shape":"circle","size":28,"x":796.985598159319,"y":2050,"fixedPosition":true,"color":{"background":"#2f86d6","border":"#1f2a44"}},{"id":9,"label":"UIN","shape":"circle","size":28,"x":1616.5121932690417,"y":1235.331273622059,"fixedPosition":true,"color":{"background":"#2f86d6","border":"#1f2a44"}}]);
+const edges = new vis.DataSet([{"from":0,"to":1,"label":"1 km","color":"#888","width":1.3},{"from":0,"to":2,"label":"3.66 km","color":"#888","width":1.3},{"from":0,"to":3,"label":"10.07 km","color":"#888","width":1.3},{"from":0,"to":4,"label":"3.17 km","color":"#888","width":1.3},{"from":0,"to":5,"label":"1.36 km","color":"#888","width":1.3},{"from":0,"to":6,"label":"7.57 km","color":"#888","width":1.3},{"from":0,"to":7,"label":"4.1 km","color":"#888","width":1.3},{"from":0,"to":8,"label":"9.28 km","color":"#888","width":1.3},{"from":0,"to":9,"label":"2.4 km","color":"#888","width":1.3},{"from":1,"to":2,"label":"2.91 km","color":"#888","width":1.3},{"from":1,"to":3,"label":"10.06 km","color":"#888","width":1.3},{"from":1,"to":4,"label":"2.8 km","color":"#888","width":1.3},{"from":1,"to":5,"label":"0.37 km","color":"#888","width":1.3},{"from":1,"to":6,"label":"8.18 km","color":"#888","width":1.3},{"from":1,"to":7,"label":"3.11 km","color":"#888","width":1.3},{"from":1,"to":8,"label":"9.24 km","color":"#888","width":1.3},{"from":1,"to":9,"label":"1.51 km","color":"#888","width":1.3},{"from":2,"to":3,"label":"8.22 km","color":"#888","width":1.3},{"from":2,"to":4,"label":"5.07 km","color":"#888","width":1.3},{"from":2,"to":5,"label":"2.72 km","color":"#888","width":1.3},{"from":2,"to":6,"label":"11.09 km","color":"#888","width":1.3},{"from":2,"to":7,"label":"2.19 km","color":"#888","width":1.3},{"from":2,"to":8,"label":"11.59 km","color":"#888","width":1.3},{"from":2,"to":9,"label":"3.09 km","color":"#888","width":1.3},{"from":3,"to":4,"label":"12.82 km","color":"#888","width":1.3},{"from":3,"to":5,"label":"10.12 km","color":"#888","width":1.3},{"from":3,"to":6,"label":"17.04 km","color":"#888","width":1.3},{"from":3,"to":7,"label":"10.34 km","color":"#888","width":1.3},{"from":3,"to":8,"label":"19.29 km","color":"#888","width":1.3},{"from":3,"to":9,"label":"11.02 km","color":"#888","width":1.3},{"from":4,"to":5,"label":"2.7 km","color":"#888","width":1.3},{"from":4,"to":6,"label":"6.85 km","color":"#888","width":1.3},{"from":4,"to":7,"label":"3.91 km","color":"#888","width":1.3},{"from":4,"to":8,"label":"6.55 km","color":"#888","width":1.3},{"from":4,"to":9,"label":"1.98 km","color":"#888","width":1.3},{"from":5,"to":6,"label":"8.38 km","color":"#888","width":1.3},{"from":5,"to":7,"label":"2.75 km","color":"#888","width":1.3},{"from":5,"to":8,"label":"9.21 km","color":"#888","width":1.3},{"from":5,"to":9,"label":"1.19 km","color":"#888","width":1.3},{"from":6,"to":7,"label":"10.62 km","color":"#888","width":1.3},{"from":6,"to":8,"label":"5.9 km","color":"#888","width":1.3},{"from":6,"to":9,"label":"8.46 km","color":"#888","width":1.3},{"from":7,"to":8,"label":"10.07 km","color":"#888","width":1.3},{"from":7,"to":9,"label":"2.18 km","color":"#888","width":1.3},{"from":8,"to":9,"label":"8.5 km","color":"#888","width":1.3}]);
+const paths = [[2,0],[2,1,0],[2,5,0]];
+
+const container = document.getElementById('net');
+const network = new vis.Network(container, {nodes:nodes, edges:edges}, {
+    physics:false,
+    interaction:{ dragNodes:false }
+});
+
+// highlight shortest path
+const p = paths[0];
+for (let i = 0; i < p.length - 1; i++) {
+    let a = p[i], b = p[i+1];
+    edges.forEach(e => {
+        if ((e.from === a && e.to === b) || (e.from === b && e.to === a)) {
+            edges.update({id:e.id, color: '#ff4444', width:4});
+        }
+    });
+}
+</script>
+
+</body>
+</html>
